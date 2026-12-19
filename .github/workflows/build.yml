@@ -10,8 +10,11 @@ jobs:
 
       - name: descomprimir el zip
         run: |
+          ls -la
+          ZIP=$(ls *.zip | head -n 1)
+          echo "Usando: $ZIP"
           mkdir proyecto
-          unzip -q ironcore-github.zip -d proyecto
+          unzip -q "$ZIP" -d proyecto
 
       - name: setup jdk
         uses: actions/setup-java@v5
