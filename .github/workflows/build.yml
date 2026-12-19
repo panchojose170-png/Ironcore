@@ -1,0 +1,32 @@
+name: build-from-zip
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      - name: descomprimir el zip
+        run: |
+          mkdir proyecto
+          unzip -q ironcore-github.zip -d proyecto
+
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: build
+        working-directory: proyecto
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build
+
+      - name: guardar el jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: ironcore-jar
+          path: proyecto/build/libs/*.jar
